@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корни и крона: ландшафтный дизайн Дарьи</title>
+<meta name="description" content="Дарья, ландшафтный дизайнер. Проектирую сады и участки с растениями из семейного питомника.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    --ink: #3b5444;       /* мягкий мох: текст */
+    --sage: #eef2e6;      /* фон */
+    --lichen: #cdd9b8;    /* светлая зелень: линии, подсветка */
+    --fern: #6d9272;      /* заголовок H2 */
+    --heather: #8f5a7a;   /* нежный вереск: кнопка */
+    --heather-dark: #744762;
+    --birch: #fafbf6;
+    --glow: #e8b4cf;     /* розовое свечение */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Nunito Sans", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--sage);
+    line-height: 1.6;
+  }
+
+  /* ===== Верхняя полоса ===== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px clamp(32px, 6vw, 96px) 0;
+    font-size: .95rem;
+  }
+  .status {
+    display: flex; align-items: center; gap: 10px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700; font-size: 1.5rem;
+    color: var(--ink); text-decoration: none;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--heather);
+    box-shadow: 0 0 0 0 var(--glow);
+    animation: glow 2.6s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232,180,207,.9); }
+    50%      { box-shadow: 0 0 0 9px rgba(232,180,207,0); }
+  }
+  .contacts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .contacts a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: background .25s, color .25s;
+  }
+  .contacts a:hover { background: var(--lichen); }
+  .contacts a.tg { box-shadow: inset 0 0 0 1.5px var(--glow); }
+  .contacts a.tg:hover { background: var(--glow); }
+  .status:focus-visible, .contacts a:focus-visible, .btn:focus-visible, .scroll-link:focus-visible {
+    outline: 3px solid var(--heather);
+    outline-offset: 3px;
+  }
+
+  /* ===== Секция 1 ===== */
+  .hero {
+    min-height: calc(100vh - 60px);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: clamp(24px, 5vw, 80px);
+    padding: clamp(24px, 5vw, 72px) clamp(32px, 6vw, 96px) clamp(32px, 6vw, 96px);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .hero__text { max-width: 36rem; }
+
+  h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.2rem;
+  }
+  h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    line-height: 1.25;
+    color: var(--fern);
+    margin-bottom: 1.4rem;
+  }
+  .hero__lead { font-size: 1.1rem; max-width: 30rem; margin-bottom: 2.2rem; }
+
+  .hero__actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 16px 32px;
+    background: var(--heather);
+    color: var(--birch);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background .25s;      /* только цвет, без сдвига */
+  }
+  .btn:hover { background: var(--heather-dark); }
+  .scroll-link {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid var(--lichen);
+    padding-bottom: 2px;
+    transition: border-color .25s;
+  }
+  .scroll-link:hover { border-color: var(--heather); }
+
+  /* Арка. Своё фото: замените <svg> на <img src="images/foto.jpg" alt="..."> */
+  .hero__art { position: relative; justify-self: center; width: min(100%, 440px); }
+  .hero__visual {
+    width: 100%;
+    aspect-ratio: 400 / 520;
+    border-radius: 999px 999px 24px 24px;
+    overflow: hidden;
+    background: var(--birch);
+    box-shadow: 0 0 0 10px var(--birch), 0 0 0 11px var(--glow), 0 0 36px 8px rgba(232,180,207,.5);
+  }
+  .hero__visual { position: relative; transition: box-shadow .4s; }
+  .hero__visual:hover {
+    box-shadow: 0 0 0 10px var(--birch), 0 0 0 11px var(--glow), 0 0 52px 16px rgba(232,180,207,.75);
+  }
+  .hero__visual img { transition: filter .4s; }
+  .hero__visual:hover img { filter: saturate(1.12) brightness(1.04); }
+
+  /* Живой фон: цветочки медленно покачиваются */
+  body { position: relative; overflow-x: hidden; }
+  .topbar, .hero { position: relative; z-index: 1; }
+  .bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .bf { position: absolute; --amp: 1; animation: float var(--dur) ease-in-out var(--delay) infinite alternate; }
+  .bf svg { display: block; width: 100%; height: 100%; }
+  @keyframes float {
+    from { transform: translate(0, 0) rotate(calc(var(--rot) * -1 * var(--amp))); }
+    to   { transform: translate(calc(var(--dx) * var(--amp)), calc(-36px * var(--amp))) rotate(calc(var(--rot) * var(--amp))); }
+  }
+
+  .hero__visual img { position: absolute; inset: 0; }
+  .hero__visual svg, .hero__visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Вращающийся штамп */
+  .badge { position: absolute; left: -44px; bottom: 56px; width: 124px; height: 124px; }
+  .badge svg { width: 100%; height: 100%; animation: spin 28s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .grow { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 1.2s cubic-bezier(.2,.7,.2,1) both; }
+  .g2 { animation-delay: .15s; } .g3 { animation-delay: .3s; } .g4 { animation-delay: .45s; } .g5 { animation-delay: .6s; }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) { .grow, .dot { animation: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero__art { order: -1; width: min(70%, 320px); }
+    .badge { left: -16px; width: 96px; height: 96px; bottom: 36px; }
+  }
+  /* ===== Страница «Обо мне» ===== */
+  .todo { background: #f3dfb5; padding: 0 5px; border-radius: 5px; }  /* места, которые нужно заполнить */
+  .sec { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: clamp(32px, 6vw, 96px); }
+  .sec h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 1rem; }
+  .sec p { max-width: 44rem; font-size: 1.08rem; margin-bottom: 1rem; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 1.4rem; }
+  .card { background: var(--birch); border-radius: 24px; padding: 28px; }
+  .card h4 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; color: var(--fern); margin-bottom: .5rem; }
+  .cta { text-align: center; align-items: center; }
+  .cta p { margin-inline: auto; }
+  @media (max-width: 800px) { .cards { grid-template-columns: 1fr; } }
+
+  /* ===== Игра «Посади свой сад» ===== */
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.2rem 0; }
+  .tool { font: inherit; font-weight: 600; color: var(--ink); background: var(--birch); border: 1.5px solid var(--lichen);
+    padding: 10px 18px; border-radius: 999px; cursor: pointer; transition: background .25s, border-color .25s; }
+  .tool:hover { background: var(--lichen); }
+  .tool.on { background: var(--lichen); border-color: var(--heather); }
+  .tool.alt { border-style: dashed; }
+  .tool:focus-visible { outline: 3px solid var(--heather); outline-offset: 3px; }
+  .plot { position: relative; height: clamp(320px, 46vw, 440px); overflow: hidden; cursor: pointer;
+    border-radius: 28px;
+    background: linear-gradient(#f8f4e8 0 32%, #dbe5c6 32% 100%); }
+  .plot-hint { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px;
+    color: var(--fern); font-weight: 600; pointer-events: none; transition: opacity .4s; }
+  .plot-hint.hide { opacity: 0; }
+  .pl { position: absolute; transform: translate(-50%, -100%); pointer-events: none; }
+  .pl svg { display: block; transform-origin: 50% 100%; animation: sprout .5s cubic-bezier(.3,1.5,.5,1) both; }
+  @keyframes sprout { from { transform: scale(0); } }
+  .count { margin-top: 1rem; }
+  .card.locked { opacity: .5; filter: grayscale(.6); }
+  .card { transition: opacity .5s, filter .5s; }
+
+  /* Мини-тест «Какое вы растение» */
+  .quiz { background: var(--birch); border-radius: 28px; padding: clamp(22px, 4vw, 40px); max-width: 760px; margin-top: 1.6rem; }
+  .q-step { font-size: .9rem; opacity: .75; margin-bottom: .3rem !important; }
+  .quiz h4 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.5rem, 3vw, 2rem); color: var(--fern); margin-bottom: 1rem; }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ans { font: inherit; font-weight: 600; text-align: left; color: var(--ink); background: var(--sage); border: 1.5px solid var(--lichen);
+    padding: 14px 18px; border-radius: 18px; cursor: pointer; transition: background .25s, border-color .25s; }
+  .ans:hover { background: #f6e1ec; border-color: var(--heather); }
+  .ans:focus-visible, .q-btn:focus-visible { outline: 3px solid var(--heather); outline-offset: 3px; }
+  .result { display: flex; align-items: center; gap: 24px; }
+  .result svg { flex: none; width: 130px; height: 150px; }
+  .result p { margin-bottom: .6rem; }
+  .q-btn { font: inherit; font-weight: 600; color: var(--birch); background: var(--heather); border: 0; padding: 12px 24px; border-radius: 999px; cursor: pointer; transition: background .25s; }
+  .q-btn:hover { background: var(--heather-dark); }
+  @media (max-width: 800px) { .answers { grid-template-columns: 1fr; } .result { flex-direction: column; align-items: flex-start; } }
+
+  /* «Обо мне» на весь экран, отступы такие же, как у первой секции */
+  #about { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
+  #about h3 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05; margin-bottom: 1.4rem; }
+  #about p { font-size: 1.15rem; }
+  #about p.big { font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.45; margin-bottom: 1.4rem; }
+  #about .quiz { margin-top: 0; max-width: none; }
+  @media (max-width: 800px) { #about { grid-template-columns: 1fr; min-height: auto; } }
+
+  #about p.big { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.25; color: var(--fern); }
+
+
+  /* Все секции одинаковой высоты (экран) и с одинаковыми отступами, содержимое по центру */
+  .sec { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  @media (max-width: 800px) { .sec { min-height: auto; } }
+  /* Выравнивание «Обо мне» и «Посади свой сад»: оба на весь экран, одинаковые отступы, края на одном уровне */
+  #about { align-items: stretch; align-content: center; }
+  #about .about-text { display: flex; flex-direction: column; justify-content: center; }
+  #about .quiz { display: flex; flex-direction: column; justify-content: center; }
+  #nursery { min-height: 100vh; display: flex; flex-direction: column; }
+  #nursery .plot { flex: 1; height: auto; min-height: 220px; }
+  #nursery .cards { margin-top: 1.2rem; }
+  #nursery .card { padding: 18px 22px; }
+  #nursery .card h4 { font-size: 1.3rem; }
+  #nursery .card p { font-size: .98rem; margin-bottom: 0; }
+  @media (max-width: 800px) { #nursery { min-height: auto; } #nursery .plot { height: 360px; flex: none; } }
+
+  #about h3 { color: var(--ink); }
+
+  /* Линия «Как это началось»: три шага от прабабушки ко мне */
+  .path-title { margin: 1.8rem 0 .8rem !important; font-size: .85rem !important; letter-spacing: .12em; text-transform: uppercase; color: var(--fern) !important; font-weight: 600; }
+  .path { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 36rem; }
+  .path li { position: relative; padding-top: 26px; }
+  .path li::before { content: ""; position: absolute; top: 6px; left: 0; right: -20px; height: 2px; background: var(--lichen); }
+  .path li:last-child::before { display: none; }
+  .path li::after { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--glow); border: 2px solid var(--fern); }
+  .path li:last-child::after { background: var(--fern); }
+  .path b { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; line-height: 1.1; margin-bottom: 4px; }
+  .path span { font-size: .95rem; line-height: 1.35; display: block; }
+  @media (max-width: 800px) {
+    .path { grid-template-columns: 1fr; gap: 18px; }
+    .path li { padding: 0 0 0 30px; }
+    .path li::before { top: 8px; bottom: -22px; left: 6px; right: auto; width: 2px; height: auto; }
+  }
+
+  /* «Что я умею»: три арки-карточки с фото (если фото нет, остаётся рисунок) */
+  .svc-lead { margin-bottom: 1.6rem !important; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
+  .svc-photo { position: relative; aspect-ratio: 5 / 6; overflow: hidden; background: var(--birch);
+    border-radius: 999px 999px 28px 28px; box-shadow: 0 0 0 8px var(--birch), 0 0 0 9px var(--glow), 0 0 26px 6px rgba(232,180,207,.35);
+    transition: box-shadow .4s; margin: 8px 8px 22px; }
+  .svc:hover .svc-photo { box-shadow: 0 0 0 8px var(--birch), 0 0 0 9px var(--glow), 0 0 40px 12px rgba(232,180,207,.6); }
+  .svc-photo svg, .svc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
+  .svc:hover .svc-photo svg, .svc:hover .svc-photo img { transform: scale(1.05); }
+  .svc-num { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1;
+    font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 1.1rem; color: var(--birch);
+    background: var(--heather); padding: 2px 14px; border-radius: 999px; }
+  .svc h4 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.7rem; color: var(--ink); margin-bottom: .3rem; }
+  .svc p { font-size: 1rem; margin: 0; max-width: 24rem; }
+  @media (max-width: 800px) { .svc-grid { grid-template-columns: 1fr; } .svc-photo { max-width: 340px; } }
+
+  /* Двусторонние карточки: на обороте этапы */
+  .svc { cursor: pointer; perspective: 1200px; outline: none; }
+  .svc:focus-visible .svc-photo { box-shadow: 0 0 0 8px var(--birch), 0 0 0 11px var(--heather); }
+  .svc-inner { display: grid; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.4, .2, .2, 1); }
+  .svc.flipped .svc-inner { transform: rotateY(180deg); }
+  .svc-front, .svc-back { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .svc-back { transform: rotateY(180deg); margin: 8px; background: var(--ink); color: var(--birch);
+    border-radius: 999px 999px 28px 28px; padding: 24% 12% 7%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .svc-back h4 { color: var(--glow); font-size: 1.9rem; margin-bottom: 1rem; }
+  .svc-back ol { list-style: none; counter-reset: st; padding: 0; margin: 0 0 1rem; text-align: left; width: 100%; }
+  .svc-back li { counter-increment: st; display: flex; align-items: center; gap: 12px; padding: 9px 0; font-size: .98rem; line-height: 1.3; border-top: 1px solid rgba(250,251,246,.18); }
+  .svc-back li:first-child { border-top: 0; }
+  .svc-back li::before { content: counter(st); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--glow); color: var(--ink); font-weight: 700; font-size: .9rem; }
+  .svc-tap { display: inline-block; margin-top: .6rem; font-size: .88rem; font-weight: 600; color: var(--heather-dark); border-bottom: 2px solid var(--glow); }
+  .svc-back .svc-tap { color: var(--lichen); border-color: var(--lichen); }
+
+  /* Адаптивность */
+  @media (max-width: 1100px) { .answers { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .svc-grid { grid-template-columns: 1fr; gap: 36px; }
+    .svc { max-width: 360px; width: 100%; margin-inline: auto; }
+    .svc-photo { max-width: none; }
+    .topbar { justify-content: center; text-align: center; }
+    .contacts { justify-content: center; }
+    .hero__actions { gap: 18px; }
+    .tools { gap: 8px; }
+    .tool { padding: 9px 14px; font-size: .95rem; }
+  }
+  @supports (height: 100svh) { @media (min-width: 801px) {
+    .sec, #about, #nursery { min-height: 100svh; }
+    .hero { min-height: calc(100svh - 60px); }
+  } }
+
+  /* Бургер и меню: раскрывается кругом из кнопки, сверху падают лепестки */
+  .burger { position: fixed; top: 16px; right: clamp(16px, 3vw, 40px); z-index: 60; width: 52px; height: 52px; border: 0; border-radius: 50%;
+    background: var(--birch); box-shadow: 0 0 0 1.5px var(--glow), 0 4px 18px rgba(143,90,122,.18); cursor: pointer; transition: background .4s, box-shadow .4s; }
+  .burger span { position: absolute; left: 15px; width: 22px; height: 2.5px; border-radius: 2px; background: var(--ink); transition: transform .45s cubic-bezier(.5,0,.2,1), opacity .25s, width .3s; }
+  .burger span:nth-child(1) { top: 18px; } .burger span:nth-child(2) { top: 25px; } .burger span:nth-child(3) { top: 32px; }
+  .burger:hover span:nth-child(2) { width: 14px; }
+  .burger:focus-visible, .menu a:focus-visible, .footer a:focus-visible { outline: 3px solid var(--heather); outline-offset: 4px; }
+  .burger[aria-expanded="true"] { background: var(--glow); box-shadow: 0 0 0 1.5px var(--heather); }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .menu { position: fixed; inset: 0; z-index: 50; overflow-y: auto; display: flex; align-items: center;
+    background: linear-gradient(135deg, #f6e1ec 0%, #e4e9d8 55%, #cdd9b8 100%);
+    clip-path: circle(0 at var(--x, 95%) var(--y, 5%)); visibility: hidden;
+    transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), visibility 0s .8s; }
+  .menu.open { clip-path: circle(150vmax at var(--x, 95%) var(--y, 5%)); visibility: visible; transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
+  .menu-nav { position: relative; z-index: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 80px clamp(32px, 6vw, 96px); }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu li { opacity: 0; transform: translateY(28px); transition: opacity .5s, transform .5s; }
+  .menu.open li { opacity: 1; transform: none; }
+  .menu.open li:nth-child(1) { transition-delay: .35s; } .menu.open li:nth-child(2) { transition-delay: .43s; } .menu.open li:nth-child(3) { transition-delay: .51s; }
+  .menu.open li:nth-child(4) { transition-delay: .59s; } .menu.open li:nth-child(5) { transition-delay: .67s; }
+  .menu a { display: inline-flex; align-items: baseline; gap: 18px; padding: 6px 0; text-decoration: none; color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: clamp(2rem, 6.5vw, 4.2rem); line-height: 1.15; transition: color .3s; }
+  .menu a small { font-family: "Nunito Sans", sans-serif; font-size: .9rem; font-weight: 600; color: var(--fern); letter-spacing: .1em; }
+  .menu a::after { content: "✿"; font-size: .6em; color: var(--heather); opacity: 0; transform: scale(0) rotate(-120deg); transition: opacity .3s, transform .5s cubic-bezier(.3,1.6,.5,1); }
+  .menu a:hover, .menu a:focus-visible { color: var(--heather); }
+  .menu a:hover::after, .menu a:focus-visible::after { opacity: 1; transform: scale(1) rotate(0); }
+  .petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .petal { position: absolute; top: -40px; width: var(--s); height: var(--s); background: var(--glow); border-radius: 150% 0 150% 0; opacity: .75;
+    animation: fall var(--d) linear var(--delay) infinite; animation-play-state: paused; }
+  .menu.open .petal { animation-play-state: running; }
+  @keyframes fall { 0% { transform: translate(0, -5vh) rotate(0); } 50% { transform: translate(var(--dx), 55vh) rotate(180deg); } 100% { transform: translate(0, 110vh) rotate(360deg); } }
+  body.menu-open { overflow: hidden; }
+
+  /* Футер с травкой и цветами */
+  .footer { position: relative; z-index: 1; margin-top: 70px; background: var(--ink); color: var(--birch); --g: clamp(32px, 6vw, 96px); padding: clamp(40px, 6vw, 72px) 0 28px; }
+  .wave { position: absolute; left: 0; top: -79px; width: 100%; height: 80px; fill: var(--ink); display: block; }
+  .grass { position: absolute; left: 0; right: 0; top: -62px; height: 60px; overflow: hidden; pointer-events: none; }
+  .grass i { position: absolute; bottom: 0; width: 30px; height: 60px; transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(24px, 5vw, 64px); max-width: 1280px; margin: 0 auto; padding-inline: var(--g); }
+  .f-brand { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 2rem; margin-bottom: .4rem; }
+  .f-text { max-width: 22rem; opacity: .85; }
+  .f-title { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lichen); font-weight: 600; margin-bottom: .6rem; }
+  .footer a { display: block; width: fit-content; color: var(--birch); text-decoration: none; padding: 4px 0; opacity: .9; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; }
+  .footer a:hover { color: var(--glow); border-color: var(--glow); }
+  .f-top { margin-top: .6rem; color: var(--lichen) !important; }
+  .f-copy { max-width: 1280px; margin: 36px auto 0; padding: 18px var(--g) 0; font-size: .9rem; opacity: .7;
+    background: linear-gradient(rgba(250,251,246,.35), rgba(250,251,246,.35)) no-repeat center top / calc(100% - 2 * var(--g)) 1px; }
+  @media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr; } .burger { top: 12px; } .menu-nav { padding-top: 90px; } }
+</style>
+</head>
+<body>
+
+<button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню сайта">
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <nav class="menu-nav" aria-label="Разделы сайта">
+    <ul>
+      <li><a href="#top"><small>01</small>Главная</a></li>
+      <li><a href="#about"><small>02</small>Обо мне</a></li>
+      <li><a href="#nursery"><small>03</small>Посади свой сад</a></li>
+      <li><a href="#services"><small>04</small>Что я умею</a></li>
+      <li><a href="https://t.me/wwidhekkk"><small>05</small>Написать в Telegram</a></li>
+    </ul>
+  </nav>
+</div>
+
+
+<!-- Верхняя полоса: статус с мягким свечением и контакты -->
+<div class="topbar">
+  <a class="status" href="#top"><span class="dot" aria-hidden="true"></span>Корни и крона</a>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero__text">
+    <h1>Привет! Я Дарья, ландшафтный дизайнер</h1>
+    <h2>Проектирую сады, в которых хочется жить</h2>
+    <p class="hero__lead">
+      Вырастила своё дело в семье, где с растениями работают не первое поколение.
+      Подберу культуры из нашего питомника и создам участок, который хорошо выглядит в любое время года.
+    </p>
+    <div class="hero__actions">
+      <a class="btn" href="https://t.me/wwidhekkk">Обсудить мой участок</a>
+      <a class="scroll-link" href="#about">Узнать больше</a>
+    </div>
+  </div>
+
+  <div class="hero__art">
+  <div class="hero__visual">
+    <svg role="img" aria-label="Иллюстрация сада: холмы, кустарники, высокие травы и цветы" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="520" fill="#f8f4e8"/>
+      <circle cx="285" cy="150" r="52" fill="#f3dfb5"/>
+      <path d="M0 330 Q110 250 230 320 T400 290 V520 H0Z" fill="#cdd9b8"/>
+      <path d="M0 380 Q150 310 280 380 T400 360 V520 H0Z" fill="#a9c4a1"/>
+      <path d="M170 520 Q200 450 230 410 Q250 385 260 372 L282 376 Q270 400 262 425 Q244 470 262 520Z" fill="#f0e9d6"/>
+      <g class="grow g2"><circle cx="70" cy="410" r="52" fill="#85aa86"/><circle cx="115" cy="430" r="38" fill="#9bbc99"/></g>
+      <g class="grow g3"><circle cx="340" cy="420" r="46" fill="#85aa86"/><circle cx="300" cy="445" r="32" fill="#9bbc99"/></g>
+      <g class="grow g4" stroke="#6d9272" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M30 520 Q36 450 20 400"/><path d="M44 520 Q50 440 52 380"/><path d="M58 520 Q56 460 74 410"/>
+      </g>
+      <g class="grow g5">
+        <g stroke="#6d9272" stroke-width="3" stroke-linecap="round"><path d="M150 520V430"/><path d="M190 520V455"/><path d="M345 520V440"/><path d="M110 520V465"/></g>
+        <circle cx="150" cy="424" r="13" fill="#c48aa9"/><circle cx="190" cy="449" r="11" fill="#dba9c4"/>
+        <circle cx="345" cy="434" r="13" fill="#c48aa9"/><circle cx="110" cy="459" r="10" fill="#dba9c4"/>
+      </g>
+      <path d="M0 500 Q100 470 200 495 T400 485 V520 H0Z" fill="#6d9272"/>
+    </svg>
+    <!-- Фото лежит поверх иллюстрации. Если файла нет или он не загрузился, фото убирается и остаётся рисунок. -->
+    <img src="darya.jpg" alt="Дарья в саду среди растений" onerror="this.remove()">
+  </div>
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+      <circle cx="60" cy="60" r="58" fill="#fafbf6" stroke="#cdd9b8"/>
+      <text font-family="Nunito Sans, sans-serif" font-weight="600" font-size="10.5" letter-spacing="1.6" fill="#3b5444"><textPath href="#ring" textLength="268">садим с любовью • растим с душой • </textPath></text>
+      <g fill="#dba9c4"><circle cx="60" cy="50" r="7"/><circle cx="70" cy="57" r="7"/><circle cx="66" cy="69" r="7"/><circle cx="54" cy="69" r="7"/><circle cx="50" cy="57" r="7"/></g>
+      <circle cx="60" cy="60" r="5" fill="#f3dfb5"/>
+    </svg>
+  </div>
+  </div>
+</header>
+
+<section class="sec" id="about">
+  <div class="about-text">
+    <h3>Обо мне</h3>
+    <p class="big">Сад я полюбила в пять лет, когда дедушка доверил мне маленькую лейку и «собственный» росток у забора.</p>
+    <p>Когда из земли показался первый зелёный листик, я была уверена, что вырастила его сама, и поняла, что хочу заниматься этим всю жизнь.</p>
+    <p class="path-title">Как это началось</p>
+    <ol class="path">
+      <li><b>Прабабушка</b><span>биолог, изучала растения</span></li>
+      <li><b>Дедушка</b><span>руководил лесхозом и растил свой участок</span></li>
+      <li><b>Я</b><span>превращаю их начало в большее: в сады для людей</span></li>
+    </ol>
+  </div>
+  <div class="quiz" id="quiz">
+    <p class="q-step" id="qstep"></p>
+    <h4 id="qtitle"></h4>
+    <div class="q-body" id="qbody" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec" id="nursery">
+  <h3>Посади свой сад</h3>
+  <p>Попробуйте себя в роли ландшафтного дизайнера: выберите растение и нажимайте на поле. В этом саду прячется история моей семьи, она откроется, когда посадите побольше.</p>
+  <div class="tools" role="group" aria-label="Выбор растения">
+    <button class="tool on" data-type="flower">🌷 Цветок</button>
+    <button class="tool" data-type="daisy">🌼 Ромашка</button>
+    <button class="tool" data-type="shrub">🌿 Куст</button>
+    <button class="tool" data-type="tree">🌳 Дерево</button>
+    <button class="tool" data-type="grass">🌱 Трава</button>
+    <button class="tool alt" id="rand">Посадить случайно</button>
+    <button class="tool alt" id="clear">Очистить поле</button>
+  </div>
+  <div class="plot" id="plot"><span class="plot-hint" id="phint">Нажмите на поле, чтобы посадить растение</span></div>
+  <p class="count">Посажено: <b id="n">0</b></p>
+  <div class="cards" id="story"></div>
+</section>
+
+<section class="sec" id="services">
+  <h3>Что я умею</h3>
+  <p class="svc-lead">Три шага от пустого участка до сада, в котором хочется жить.</p>
+  <div class="svc-grid">
+    <article class="svc" tabindex="0" role="button" aria-pressed="false" aria-label="Проект участка: нажмите, чтобы увидеть этапы">
+      <div class="svc-inner">
+        <div class="svc-front">
+          <div class="svc-photo"><svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="375" fill="#f1efe0"/><rect x="26" y="40" width="248" height="300" rx="28" fill="#dbe5c6"/><path d="M26 300C90 270 120 220 160 190S240 120 274 90" stroke="#f0e9d6" stroke-width="26" fill="none" stroke-linecap="round"/><ellipse cx="212" cy="262" rx="46" ry="28" fill="#cfe0e8"/><circle cx="80" cy="100" r="32" fill="#85aa86"/><circle cx="104" cy="124" r="20" fill="#9bbc99"/><circle cx="232" cy="82" r="22" fill="#85aa86"/><circle cx="70" cy="250" r="26" fill="#9bbc99"/><g fill="#e8b4cf"><circle cx="130" cy="290" r="6"/><circle cx="146" cy="300" r="6"/><circle cx="122" cy="306" r="6"/><circle cx="170" cy="130" r="6"/><circle cx="184" cy="118" r="6"/></g><path d="M26 40h248" stroke="#fafbf6" stroke-width="0"/></svg><img src="сад.jpg" alt="Проект участка" onerror="this.remove()"><span class="svc-num">01</span></div>
+          <h4>Проект участка</h4>
+          <p>Продумываю зоны, дорожки и посадки, чтобы сад был красивым и удобным.</p>
+          <span class="svc-tap">Показать этапы</span>
+        </div>
+        <div class="svc-back">
+          <h4>Этапы</h4>
+          <ol><li>Знакомство с участком и замеры</li><li>Эскиз и зонирование</li><li>План посадок и дорожек</li><li>Согласование с вами</li></ol>
+          <span class="svc-tap">Вернуться</span>
+        </div>
+      </div>
+    </article>
+    <article class="svc" tabindex="0" role="button" aria-pressed="false" aria-label="Подбор растений: нажмите, чтобы увидеть этапы">
+      <div class="svc-inner">
+        <div class="svc-front">
+          <div class="svc-photo"><svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="375" fill="#f8f4e8"/><rect y="270" width="300" height="105" fill="#dbe5c6"/><g fill="#e4c9b0"><path d="M40 270h50l-6 56H46z"/><path d="M125 270h50l-6 56h-38z"/><path d="M210 270h50l-6 56h-38z"/></g><path d="M65 270V170" stroke="#6d9272" stroke-width="5" stroke-linecap="round"/><g fill="#dba9c4"><circle cx="65" cy="150" r="14"/><circle cx="82" cy="162" r="14"/><circle cx="48" cy="162" r="14"/></g><circle cx="65" cy="158" r="8" fill="#f3dfb5"/><circle cx="150" cy="235" r="30" fill="#85aa86"/><circle cx="130" cy="250" r="20" fill="#9bbc99"/><circle cx="172" cy="250" r="20" fill="#9bbc99"/><g stroke="#8d78b8" stroke-width="4" stroke-linecap="round"><path d="M225 270v-90M235 270v-70M245 270v-80"/></g><g fill="#c9b6e0"><circle cx="225" cy="172" r="8"/><circle cx="235" cy="190" r="8"/><circle cx="245" cy="182" r="8"/><circle cx="225" cy="196" r="7"/></g></svg><img src="растения.jpg" alt="Подбор растений" onerror="this.remove()"><span class="svc-num">02</span></div>
+          <h4>Подбор растений</h4>
+          <p>Выбираю культуры под свет, почву и климат, чтобы они приживались.</p>
+          <span class="svc-tap">Показать этапы</span>
+        </div>
+        <div class="svc-back">
+          <h4>Этапы</h4>
+          <ol><li>Свет, почва и климат</li><li>Список подходящих культур</li><li>Сочетание по цвету и сезонам</li><li>Схема посадки</li></ol>
+          <span class="svc-tap">Вернуться</span>
+        </div>
+      </div>
+    </article>
+    <article class="svc" tabindex="0" role="button" aria-pressed="false" aria-label="Советы по уходу: нажмите, чтобы увидеть этапы">
+      <div class="svc-inner">
+        <div class="svc-front">
+          <div class="svc-photo"><svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="375" fill="#f1efe0"/><rect y="290" width="300" height="85" fill="#dbe5c6"/><g transform="rotate(-18 150 120)"><rect x="90" y="90" width="110" height="80" rx="18" fill="#9bbc99"/><path d="M200 120l50-26 4 10-48 38z" fill="#85aa86"/><path d="M110 90c0-30 60-30 60 0" stroke="#6d9272" stroke-width="7" fill="none"/></g><g fill="#cfe0e8"><ellipse cx="258" cy="170" rx="4" ry="8"/><ellipse cx="248" cy="196" rx="4" ry="8"/><ellipse cx="266" cy="214" rx="4" ry="8"/><ellipse cx="254" cy="240" rx="4" ry="8"/></g><path d="M240 330v-50" stroke="#6d9272" stroke-width="4" stroke-linecap="round"/><ellipse cx="256" cy="292" rx="14" ry="6" transform="rotate(-30 256 292)" fill="#9bbc99"/><g fill="#e8b4cf"><circle cx="240" cy="266" r="9"/><circle cx="252" cy="274" r="9"/><circle cx="228" cy="274" r="9"/></g><circle cx="240" cy="272" r="6" fill="#f3dfb5"/></svg><img src="советы.jpg" alt="Уход за растениями" onerror="this.remove()"><span class="svc-num">03</span></div>
+          <h4>Советы по уходу</h4>
+          <p>Подскажу, как ухаживать за растениями в течение года.</p>
+          <span class="svc-tap">Показать этапы</span>
+        </div>
+        <div class="svc-back">
+          <h4>Этапы</h4>
+          <ol><li>Календарь работ по месяцам</li><li>Полив и подкормка</li><li>Обрезка и защита</li><li>Подготовка к зиме</li></ol>
+          <span class="svc-tap">Вернуться</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec cta">
+  <h3>Давайте обсудим ваш сад</h3>
+  <p>Напишите мне в Telegram, расскажите про участок, и я отвечу.</p>
+  <a class="btn" href="https://t.me/wwidhekkk">Написать в Telegram</a>
+</section>
+
+<footer class="footer" id="contacts">
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C180 80 360 0 540 30S900 80 1080 30 1320 10 1440 40V80H0Z"/></svg>
+  <div class="grass" id="grass" aria-hidden="true"></div>
+  <div class="footer-grid">
+    <div>
+      <p class="f-brand">Корни и крона</p>
+      <p class="f-text">Проектирую сады и подбираю растения из семейного питомника.</p>
+    </div>
+    <nav aria-label="Разделы в футере">
+      <p class="f-title">Разделы</p>
+      <a href="#top">Главная</a>
+      <a href="#about">Обо мне</a>
+      <a href="#nursery">Посади свой сад</a>
+      <a href="#services">Что я умею</a>
+    </nav>
+    <div>
+      <p class="f-title">Связаться</p>
+      <a href="https://t.me/wwidhekkk">Написать в Telegram</a>
+      <a class="f-top" href="#top">Наверх, к первому ростку</a>
+    </div>
+  </div>
+  <p class="f-copy">© 2026 Дарья. Корни и крона</p>
+</footer>
+
+<div class="bg" id="bg" aria-hidden="true"></div>
+<script>
+  // фоновые цветочки: случайное место, размер, цвет и скорость покачивания
+  const bg = document.getElementById('bg');
+  const palette = ['#dba9c4', '#e8b4cf', '#c9b6e0', '#f1c6b0', '#fafbf6'];
+  const pages = Math.max(1, document.documentElement.scrollHeight / innerHeight);   // сколько экранов в странице
+  const count = Math.min(90, Math.round(18 * pages));                                // 18 цветов на экран
+  const ab = document.getElementById('about');
+  const aboutTop = ab.offsetTop, aboutBottom = aboutTop + ab.offsetHeight;
+  for (let i = 0; i < count; i++) {
+    const x = Math.random() * 94, y = Math.random() * 90;
+    const py = y / 100 * document.documentElement.scrollHeight;
+    if (py > aboutTop - 60 && py < aboutBottom && x > 4 && x < 88 && Math.random() < 0.6) continue;   // в «Обо мне» цветов поменьше, но не пусто
+    const size = 26 + Math.random() * 50;
+    const c = palette[Math.floor(Math.random() * palette.length)];
+    const el = document.createElement('div');
+    el.className = 'bf';
+    el.style.cssText = `left:${x}%; top:${y}%;
+      width:${size}px; height:${size}px; opacity:${0.45 + Math.random() * 0.35};
+      --dur:${6 + Math.random() * 6}s; --delay:-${Math.random() * 8}s;
+      --dx:${Math.random() * 30 - 15}px; --rot:${8 + Math.random() * 14}deg;`;
+    el.innerHTML = `<svg viewBox="0 0 40 40"><g fill="${c}">
+      <circle cx="20" cy="11" r="8"/><circle cx="28.6" cy="17.2" r="8"/><circle cx="25.3" cy="27.3" r="8"/>
+      <circle cx="14.7" cy="27.3" r="8"/><circle cx="11.4" cy="17.2" r="8"/></g>
+      <circle cx="20" cy="20" r="5" fill="#f3dfb5"/></svg>`;
+    bg.appendChild(el);
+  }
+</script>
+<script>
+(() => {
+  const plot = document.getElementById('plot'), phint = document.getElementById('phint');
+  const counter = document.getElementById('n'), story = document.getElementById('story');
+  const palette = ['#dba9c4', '#e8b4cf', '#c9b6e0', '#f1c6b0'];
+  let cur = 'flower', n = 0;
+
+  // три карточки истории: сколько растений нужно посадить, чтобы открылась
+  const steps = [
+    { need: 1,  title: 'Семя',   text: 'Всё началось с прабабушки. Она была биологом и изучала разные растения.' },
+    { need: 6,  title: 'Росток', text: 'Потом за дело взялся дедушка: он руководил лесхозом и растил свой участок.' },
+    { need: 12, title: 'Цветок', text: 'Больше 13 лет семья занимается растениями, а теперь я превращаю их в сады.' }
+  ];
+  function renderStory() {
+    story.innerHTML = steps.map(st => n >= st.need
+      ? `<article class="card"><h4>${st.title}</h4><p>${st.text}</p></article>`
+      : `<article class="card locked"><h4>🔒 Закрыто</h4><p>Посадите ещё ${st.need - n}</p></article>`).join('');
+    counter.textContent = n;
+  }
+
+  // рисунки растений (одна высота, ширина 2/3 от неё)
+  function drawing(type) {
+    const c = palette[Math.floor(Math.random() * palette.length)];
+    const stem = '<path d="M20 60C18 45 22 35 20 22" stroke="#6d9272" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="27" cy="44" rx="7" ry="3" transform="rotate(30 27 44)" fill="#9bbc99"/>';
+    if (type === 'flower') return stem + `<g fill="${c}"><circle cx="20" cy="10" r="5"/><circle cx="25.7" cy="14.1" r="5"/><circle cx="23.5" cy="20.9" r="5"/><circle cx="16.5" cy="20.9" r="5"/><circle cx="14.3" cy="14.1" r="5"/></g><circle cx="20" cy="16" r="3.2" fill="#f3dfb5"/>`;
+    if (type === 'daisy') {
+      let petals = ''; for (let i = 0; i < 8; i++) petals += `<ellipse cx="20" cy="9" rx="2.4" ry="6" transform="rotate(${i * 45} 20 16)" fill="#fafbf6" stroke="#cdd9b8" stroke-width=".5"/>`;
+      return stem + petals + '<circle cx="20" cy="16" r="3.5" fill="#efd08a"/>';
+    }
+    if (type === 'shrub') return '<circle cx="13" cy="48" r="12" fill="#85aa86"/><circle cx="27" cy="46" r="13" fill="#9bbc99"/><circle cx="20" cy="38" r="11" fill="#6d9272"/>';
+    if (type === 'tree') return '<rect x="18" y="38" width="4" height="22" rx="2" fill="#b9a283"/><circle cx="20" cy="24" r="16" fill="#85aa86"/><circle cx="12" cy="30" r="10" fill="#9bbc99"/><circle cx="28" cy="30" r="10" fill="#9bbc99"/>';
+    return '<g stroke="#6d9272" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M12 60Q14 40 8 28"/><path d="M20 60Q20 38 22 22"/><path d="M28 60Q26 42 33 30"/></g>';
+  }
+  const heights = { flower: [70, 100], daisy: [70, 100], shrub: [45, 70], tree: [120, 170], grass: [40, 60] };
+
+  function addPlant(x, y) {
+    const [lo, hi] = heights[cur], h = lo + Math.random() * (hi - lo);
+    const el = document.createElement('div');
+    el.className = 'pl';
+    el.style.cssText = `left:${x}px; top:${y}px; z-index:${Math.round(y)}`;   // нижние растения перекрывают верхние
+    el.innerHTML = `<svg viewBox="0 0 40 60" width="${h * 2 / 3}" height="${h}">${drawing(cur)}</svg>`;
+    plot.appendChild(el);
+    if (plot.querySelectorAll('.pl').length > 120) plot.querySelector('.pl').remove();
+    n++; phint.classList.add('hide'); renderStory();
+  }
+
+  plot.addEventListener('click', e => {
+    const r = plot.getBoundingClientRect();
+    addPlant(e.clientX - r.left, e.clientY - r.top);
+  });
+  document.querySelectorAll('.tool[data-type]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tool[data-type]').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); cur = b.dataset.type;
+  }));
+  document.getElementById('rand').addEventListener('click', () => {
+    addPlant(30 + Math.random() * (plot.clientWidth - 60), 80 + Math.random() * (plot.clientHeight - 90));
+  });
+  document.getElementById('clear').addEventListener('click', () => {
+    plot.querySelectorAll('.pl').forEach(p => p.remove());
+    n = 0; phint.classList.remove('hide'); renderStory();
+  });
+  renderStory();
+})();
+</script>
+<script>
+(() => {
+  const questions = [
+    { q: "Какие у вас идеальные выходные?", a: [
+      ["Поход в лес", 'fern'], ["Встреча с друзьями", 'sun'], ["Дома с книгой и чаем", 'lav'], ["Помогаю близким с делами", 'oak'], ["Красивый ужин или свидание", 'rose'], ["Пикник на траве", 'daisy']] },
+    { q: "Какое ваше главное качество?", a: [
+      ["Жизнерадостность", 'sun'], ["Спокойствие", 'lav'], ["Надёжность", 'oak'], ["Любознательность", 'fern'], ["Искренность", 'daisy'], ["Независимость", 'cactus']] },
+    { q: "Какое время года вам ближе?", a: [
+      ["Тёплое лето", 'sun'], ["Золотая осень", 'oak'], ["Ранняя весна", 'tulip'], ["Прохладное утро после дождя", 'fern'], ["Июнь, когда всё цветёт", 'peony'], ["Июль в поле", 'corn']] },
+    { q: "Что вы делаете, когда трудный день?", a: [
+      ["Иду гулять в тихое место", 'fern'], ["Звоню друзьям", 'sun'], ["Беру плед и чай", 'lav'], ["Составляю план и действую", 'oak'], ["Справляюсь сама", 'cactus'], ["Включаю любимую музыку", 'rose']] },
+    { q: "Какое время суток любите больше всего?", a: [
+      ["Яркое утро", 'sun'], ["Тихий вечер", 'lav'], ["Рассвет в тумане", 'fern'], ["Спокойный день, когда всё сделано", 'oak'], ["Тёплый закат", 'poppy'], ["Свежее раннее утро", 'tulip']] },
+    { q: "Что берёте с собой в путешествие?", a: [
+      ["Друзей", 'sun'], ["Блокнот для мыслей", 'dand'], ["Фотоаппарат", 'fern'], ["Хороший рюкзак и план", 'oak'], ["Только самое необходимое", 'cactus'], ["Букет цветов в номер", 'tulip']] },
+    { q: "Как вы проводите время в саду?", a: [
+      ["Слушаю птиц и сижу в тишине", 'lav'], ["Играю и смеюсь", 'sun'], ["Исследую каждый уголок", 'fern'], ["Помогаю с посадкой", 'oak'], ["Плету венок из ромашек", 'daisy'], ["Любуюсь самым красивым цветком", 'rose']] },
+    { q: "Что для вас главное в людях?", a: [
+      ["Щедрость", 'peony'], ["Верность", 'corn'], ["Лёгкость", 'dand'], ["Смелость", 'poppy'], ["Честность", 'daisy'], ["Надёжность", 'oak']] },
+    { q: "Какое у вас настроение чаще всего?", a: [
+      ["Мечтательное", 'dand'], ["Спокойное", 'lav'], ["Бодрое", 'sun'], ["Задумчивое", 'corn'], ["Праздничное", 'peony'], ["Решительное", 'poppy']] }
+  ];
+  const plants = {
+    sun:    { name: 'Подсолнух',  text: 'Вы заряжаете людей энергией и всегда тянетесь к свету. С вами в саду всегда радостно.' },
+    lav:    { name: 'Лаванда',    text: 'Вы спокойный и уютный человек. Рядом с вами хочется выдохнуть, как рядом с лавандой.' },
+    fern:   { name: 'Папоротник', text: 'Вы любознательны и цените тишину. Вы приживаетесь там, где другим непросто, и в этом ваша сила.' },
+    oak:    { name: 'Дуб',        text: 'Вы надёжный и сильный. На вас можно опереться, как на старый дуб.' },
+    rose:   { name: 'Роза',       text: 'Вы цените красоту и умеете создавать уют вокруг себя. В вас есть и нежность, и характер.' },
+    daisy:  { name: 'Ромашка',    text: 'Вы искренний и добрый человек. С вами легко и просто, как летним днём на лугу.' },
+    cactus: { name: 'Кактус',     text: 'Вы независимы и стойки. Вам не страшна жара, вы умеете справляться своими силами.' },
+    tulip:  { name: 'Тюльпан',    text: 'Вы приходите вместе с весной: свежий, нежный и немного оптимистичный.' },
+    peony:  { name: 'Пион',       text: 'Вы щедрый и яркий человек. Вы любите праздники, и рядом с вами всем становится теплее.' },
+    corn:   { name: 'Василёк',    text: 'Вы скромный и преданный. Вы не ищете внимания, но на вас всегда можно положиться.' },
+    poppy:  { name: 'Мак',        text: 'Вы смелый и яркий человек. Вы не боитесь выделяться и умеете зажигать других.' },
+    dand:   { name: 'Одуванчик',  text: 'Вы лёгкий на подъём мечтатель. Ваши идеи разлетаются далеко, как семена по ветру.' }
+  };
+
+  function drawing(k) {
+    let g = '';
+    if (k === 'sun') {
+      for (let i = 0; i < 12; i++) g += `<ellipse cx="60" cy="24" rx="7" ry="17" transform="rotate(${i * 30} 60 50)" fill="#f3d27a"/>`;
+      return '<path d="M60 150V60" stroke="#6d9272" stroke-width="5" stroke-linecap="round"/><ellipse cx="82" cy="108" rx="18" ry="7" transform="rotate(-25 82 108)" fill="#9bbc99"/><ellipse cx="38" cy="124" rx="18" ry="7" transform="rotate(25 38 124)" fill="#85aa86"/>' + g + '<circle cx="60" cy="50" r="15" fill="#9a7653"/>';
+    }
+    if (k === 'lav') {
+      for (const x of [38, 60, 82]) {
+        g += `<path d="M${x} 150V60" stroke="#6d9272" stroke-width="3" stroke-linecap="round"/>`;
+        for (let y = 30 + (x === 60 ? 0 : 14); y < 100; y += 12) g += `<circle cx="${x - 4}" cy="${y}" r="5" fill="#b9a2d6"/><circle cx="${x + 4}" cy="${y + 5}" r="5" fill="#c9b6e0"/>`;
+      }
+      return g;
+    }
+    if (k === 'rose') return '<path d="M60 150V78" stroke="#6d9272" stroke-width="4" stroke-linecap="round"/><ellipse cx="82" cy="118" rx="17" ry="7" transform="rotate(-28 82 118)" fill="#9bbc99"/><ellipse cx="38" cy="104" rx="17" ry="7" transform="rotate(28 38 104)" fill="#85aa86"/><circle cx="60" cy="52" r="30" fill="#d98aa8"/><circle cx="60" cy="52" r="21" fill="#e8a7c0"/><circle cx="60" cy="52" r="12" fill="#d98aa8"/><path d="M50 50Q60 40 70 50M54 58Q60 52 66 58" stroke="#b86b8b" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    if (k === 'daisy') {
+      for (let i = 0; i < 12; i++) g += `<ellipse cx="60" cy="30" rx="6" ry="16" transform="rotate(${i * 30} 60 52)" fill="#fafbf6" stroke="#cdd9b8" stroke-width="1.5"/>`;
+      return '<path d="M60 150V70" stroke="#6d9272" stroke-width="4" stroke-linecap="round"/><ellipse cx="80" cy="115" rx="16" ry="6" transform="rotate(-28 80 115)" fill="#9bbc99"/>' + g + '<circle cx="60" cy="52" r="11" fill="#efd08a"/>';
+    }
+    if (k === 'cactus') return '<rect x="48" y="30" width="24" height="100" rx="12" fill="#85aa86"/><rect x="24" y="72" width="30" height="12" rx="6" fill="#85aa86"/><rect x="24" y="52" width="12" height="32" rx="6" fill="#85aa86"/><rect x="66" y="60" width="30" height="12" rx="6" fill="#85aa86"/><rect x="84" y="42" width="12" height="30" rx="6" fill="#85aa86"/><circle cx="60" cy="30" r="7" fill="#e8b4cf"/><path d="M56 60v10M64 80v10M56 100v10" stroke="#6d9272" stroke-width="2" stroke-linecap="round"/><rect x="38" y="124" width="44" height="24" rx="5" fill="#c9a98a"/>';
+    if (k === 'tulip') return '<path d="M60 150V78" stroke="#6d9272" stroke-width="4" stroke-linecap="round"/><path d="M60 148C40 130 30 100 36 84C48 98 56 118 60 148Z" fill="#9bbc99"/><path d="M60 148C80 130 90 100 84 84C72 98 64 118 60 148Z" fill="#85aa86"/><path d="M38 62C34 36 46 22 60 20C74 22 86 36 82 62C76 78 44 78 38 62Z" fill="#e59ab0"/><path d="M60 20C54 38 54 58 60 74M60 20C66 38 66 58 60 74" stroke="#cf7f98" stroke-width="2" fill="none"/>';
+    if (k === 'peony') {
+      for (let i = 0; i < 7; i++) g += `<circle cx="${60 + 20 * Math.cos(i * 0.8976)}" cy="${52 + 20 * Math.sin(i * 0.8976)}" r="17" fill="#f0a3be"/>`;
+      for (let i = 0; i < 5; i++) g += `<circle cx="${60 + 10 * Math.cos(i * 1.2566)}" cy="${52 + 10 * Math.sin(i * 1.2566)}" r="12" fill="#f6bfd2"/>`;
+      return '<path d="M60 150V86" stroke="#6d9272" stroke-width="4" stroke-linecap="round"/><ellipse cx="82" cy="120" rx="17" ry="7" transform="rotate(-28 82 120)" fill="#9bbc99"/><ellipse cx="38" cy="108" rx="17" ry="7" transform="rotate(28 38 108)" fill="#85aa86"/>' + g + '<circle cx="60" cy="52" r="6" fill="#f3dfb5"/>';
+    }
+    if (k === 'corn') {
+      for (let i = 0; i < 10; i++) g += `<ellipse cx="60" cy="34" rx="4" ry="15" transform="rotate(${i * 36} 60 52)" fill="#8fa8d6"/>`;
+      for (let i = 0; i < 10; i++) g += `<ellipse cx="60" cy="40" rx="3.5" ry="10" transform="rotate(${i * 36 + 18} 60 52)" fill="#a9bde3"/>`;
+      return '<path d="M60 150V72" stroke="#6d9272" stroke-width="3" stroke-linecap="round"/><ellipse cx="78" cy="118" rx="14" ry="4" transform="rotate(-35 78 118)" fill="#9bbc99"/><ellipse cx="42" cy="100" rx="14" ry="4" transform="rotate(35 42 100)" fill="#85aa86"/>' + g + '<circle cx="60" cy="52" r="6" fill="#6a5fa8"/>';
+    }
+    if (k === 'poppy') return '<path d="M60 150V82" stroke="#6d9272" stroke-width="3" stroke-linecap="round"/><ellipse cx="80" cy="116" rx="16" ry="5" transform="rotate(-30 80 116)" fill="#9bbc99"/><circle cx="46" cy="38" r="20" fill="#e98a7e"/><circle cx="74" cy="38" r="20" fill="#ee9a8c"/><circle cx="46" cy="66" r="20" fill="#ee9a8c"/><circle cx="74" cy="66" r="20" fill="#e98a7e"/><circle cx="60" cy="52" r="8" fill="#5b4a4a"/><g fill="#3f3a3a"><circle cx="60" cy="40" r="1.8"/><circle cx="70" cy="52" r="1.8"/><circle cx="60" cy="64" r="1.8"/><circle cx="50" cy="52" r="1.8"/></g>';
+    if (k === 'dand') {
+      for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; g += `<line x1="${60 + 6 * Math.cos(a)}" y1="${52 + 6 * Math.sin(a)}" x2="${60 + 27 * Math.cos(a)}" y2="${52 + 27 * Math.sin(a)}" stroke="#cdd9b8" stroke-width="1.5"/><circle cx="${60 + 29 * Math.cos(a)}" cy="${52 + 29 * Math.sin(a)}" r="3" fill="#fafbf6" stroke="#cdd9b8"/>`; }
+      return '<path d="M60 150V84" stroke="#6d9272" stroke-width="3" stroke-linecap="round"/><ellipse cx="78" cy="122" rx="15" ry="4" transform="rotate(-35 78 122)" fill="#9bbc99"/>' + g + '<circle cx="60" cy="52" r="6" fill="#b9a283"/>';
+    }
+    if (k === 'fern') {
+      g = '<path d="M60 150Q58 90 78 20" stroke="#6d9272" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      for (let i = 0; i < 10; i++) {
+        const t = i / 9, x = 60 + 18 * t * t + 2 * (1 - t), y = 140 - 118 * t, w = 30 - 20 * t;
+        g += `<ellipse cx="${x - w / 2}" cy="${y}" rx="${w / 2}" ry="4" transform="rotate(-20 ${x - w / 2} ${y})" fill="#85aa86"/><ellipse cx="${x + w / 2}" cy="${y}" rx="${w / 2}" ry="4" transform="rotate(20 ${x + w / 2} ${y})" fill="#9bbc99"/>`;
+      }
+      return g;
+    }
+    return '<rect x="55" y="85" width="10" height="65" rx="4" fill="#b9a283"/><circle cx="60" cy="55" r="38" fill="#85aa86"/><circle cx="35" cy="75" r="24" fill="#9bbc99"/><circle cx="85" cy="75" r="24" fill="#9bbc99"/>';
+  }
+
+  const step = document.getElementById('qstep'), title = document.getElementById('qtitle'), body = document.getElementById('qbody');
+  let i = 0, score = {};
+
+  function ask() {
+    const cur = questions[i];
+    step.textContent = `Вопрос ${i + 1} из ${questions.length}`;
+    title.textContent = cur.q;
+    body.innerHTML = '<div class="answers">' + cur.a.map((x, k) => `<button class="ans" data-k="${k}">${x[0]}</button>`).join('') + '</div>';
+    body.querySelectorAll('.ans').forEach(btn => btn.addEventListener('click', () => {
+      const key = cur.a[+btn.dataset.k][1];
+      score[key] = (score[key] || 0) + 1;
+      if (++i < questions.length) ask(); else finish();
+    }));
+  }
+  function finish() {
+    const best = Object.keys(plants).sort((x, y) => (score[y] || 0) - (score[x] || 0))[0];
+    const p = plants[best];
+    step.textContent = 'Ваш результат';
+    title.textContent = 'Вы: ' + p.name;
+    body.innerHTML = `<div class="result"><svg viewBox="0 0 120 150" aria-hidden="true">${drawing(best)}</svg>
+      <div><p>${p.text}</p>
+      <p>А я, кстати, подсолнух 🌻</p>
+      <p><button class="q-btn" id="again">Пройти ещё раз</button></p></div></div>`;
+    document.getElementById('again').addEventListener('click', () => { i = 0; score = {}; ask(); });
+  }
+  ask();
+})();
+</script>
+<script>
+(() => {
+  // переворот карточек «Что я умею»
+  document.querySelectorAll('.svc').forEach(card => {
+    const flip = () => {
+      const on = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', on);
+    };
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+})();
+</script>
+<script>
+(() => {
+  const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  const links = [...menu.querySelectorAll('a')];
+
+  // лепестки в меню
+  const petals = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.style.cssText = `left:${Math.random() * 100}%; --s:${12 + Math.random() * 14}px; --d:${7 + Math.random() * 6}s; --delay:-${Math.random() * 10}s; --dx:${Math.random() * 120 - 60}px`;
+    petals.appendChild(p);
+  }
+
+  function setOpen(on) {
+    if (on) {
+      const r = burger.getBoundingClientRect();
+      menu.style.setProperty('--x', (r.left + r.width / 2) + 'px');   // круг раскрывается из кнопки
+      menu.style.setProperty('--y', (r.top + r.height / 2) + 'px');
+    }
+    menu.classList.toggle('open', on);
+    document.body.classList.toggle('menu-open', on);
+    burger.setAttribute('aria-expanded', on);
+    burger.setAttribute('aria-label', on ? 'Закрыть меню' : 'Открыть меню');
+    if (on) setTimeout(() => links[0].focus(), 500); else burger.focus({ preventScroll: true });
+  }
+  burger.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+  links.forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', e => {
+    if (!menu.classList.contains('open')) return;
+    if (e.key === 'Escape') setOpen(false);
+    if (e.key === 'Tab') {                                  // фокус не уходит за меню
+      const f = [burger, ...links], i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  // цветы и травка на краю футера
+  const grass = document.getElementById('grass');
+  const cols = ['#dba9c4', '#e8b4cf', '#c9b6e0', '#f1c6b0', '#fafbf6'];
+  for (let i = 0; i < 16; i++) {
+    const el = document.createElement('i');
+    const c = cols[i % cols.length], h = 34 + Math.random() * 24;
+    el.style.cssText = `left:${(i + 0.3 + Math.random() * 0.4) * 6.1}%; animation-delay:-${Math.random() * 3}s; animation-duration:${2.8 + Math.random() * 2}s`;
+    el.innerHTML = `<svg viewBox="0 0 30 60" width="30" height="${h}" preserveAspectRatio="xMidYMax meet">
+      <path d="M15 60V22" stroke="#6d9272" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="21" cy="42" rx="6" ry="2.6" transform="rotate(-30 21 42)" fill="#85aa86"/>
+      <g fill="${c}"><circle cx="15" cy="9" r="5.5"/><circle cx="21" cy="14" r="5.5"/><circle cx="19" cy="20" r="5.5"/><circle cx="11" cy="20" r="5.5"/><circle cx="9" cy="14" r="5.5"/></g>
+      <circle cx="15" cy="15" r="3.6" fill="#f3dfb5"/></svg>`;
+    grass.appendChild(el);
+  }
+})();
+
+</script>
+</body>
+</html>
